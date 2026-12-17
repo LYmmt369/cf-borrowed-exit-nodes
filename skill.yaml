@@ -1,0 +1,5 @@
+name: "cf_borrowed_exit_nodes"
+title: "Free Borrowed Residential Exits via Cloudflare"
+description: "For users who cannot reach the global internet directly, use an AI agent to operate Cloudflare's free Pages platform and public residential IP pools by region to build free backup proxy nodes."
+category: "Work and knowledge"
+include_in_prompt: true
