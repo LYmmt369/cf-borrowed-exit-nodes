@@ -20,6 +20,8 @@
 
 - Look up every A record in batches, for example the ip-api.com batch endpoint with country, ISP, ASN, hosting and proxy fields. Count records that match the region with hosting and proxy both false, and note whether the ISP is a real household broadband brand.
 
+- Identity is only the first gate; check the record too. A candidate can be genuine residential broadband (native IP, household ISP, residential PTR, hosting/proxy flags clean) yet score zero on purity because it sits in risk databases as a known public relay — measured 2026-12-20: a VPN Gate itscom CATV exit passed every identity check and scored 0/high-risk on ipfinal.com (VPN flagged 4/5 sources), while unlisted borrowed landings scored 75–80. Before recommending or pinning any candidate, run a risk-database/purity check (for example ipfinal.com or Scamalytics) and report the score; never present metadata-clean as clean.
+
 - Report the screening honestly before deploying. Some regional pools are almost all datacentre hosts with a handful of non-hosting candidates, and some have none worth using. Say so instead of promising residential quality everywhere.
 
 - Let the user choose the exit strategy. The pool hostname rotates exits and survives single hosts dying, but can land on datacentre addresses. Pinning one residential candidate IP fixes the exit and its quality, but that single host is a point of failure.
